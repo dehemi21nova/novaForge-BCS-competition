@@ -1,0 +1,359 @@
+/* ============================================================
+   novaForge — Global Styles
+   Design System: Futuristic Smart Mobility
+   ============================================================ */
+
+/* Google Fonts fallback (loaded in index.html) */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* ── CSS Design Tokens ───────────────────────────────────── */
+:root {
+  /* Colors */
+  --bg-primary:      #050a18;
+  --bg-secondary:    #080f24;
+  --bg-card:         rgba(255, 255, 255, 0.04);
+  --bg-card-hover:   rgba(255, 255, 255, 0.07);
+
+  /* Neon palette */
+  --cyan:            #00d4ff;
+  --cyan-dim:        #0099bb;
+  --cyan-glow:       rgba(0, 212, 255, 0.35);
+  --blue:            #0066ff;
+  --blue-dim:        #0044cc;
+  --blue-glow:       rgba(0, 102, 255, 0.35);
+  --purple:          #8b5cf6;
+  --purple-dim:      #6d3fd6;
+  --purple-glow:     rgba(139, 92, 246, 0.35);
+  --green:           #00ff88;
+  --green-dim:       #00cc6a;
+  --green-glow:      rgba(0, 255, 136, 0.35);
+  --gold:            #f59e0b;
+  --gold-glow:       rgba(245, 158, 11, 0.35);
+  --white:           #ffffff;
+  --white-dim:       rgba(255, 255, 255, 0.6);
+  --white-faint:     rgba(255, 255, 255, 0.1);
+
+  /* Glassmorphism */
+  --glass-bg:        rgba(255, 255, 255, 0.05);
+  --glass-bg-strong: rgba(255, 255, 255, 0.08);
+  --glass-border:    1px solid rgba(0, 212, 255, 0.18);
+  --glass-border-hover: 1px solid rgba(0, 212, 255, 0.5);
+  --glass-blur:      blur(16px);
+  --glass-blur-sm:   blur(8px);
+  --glass-shadow:    0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 212, 255, 0.06);
+
+  /* Typography */
+  --font-display:    'Orbitron', 'Courier New', monospace;
+  --font-body:       'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   32px;
+  --space-2xl:  48px;
+  --space-3xl:  64px;
+
+  /* Border Radius */
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast:   0.15s ease;
+  --transition-med:    0.3s ease;
+  --transition-slow:   0.5s ease;
+  --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Z-index layers */
+  --z-bg:       0;
+  --z-content:  10;
+  --z-card:     20;
+  --z-nav:      100;
+  --z-modal:    200;
+  --z-toast:    300;
+
+  /* Shadows */
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.5);
+  --shadow-glow-cyan:   0 0 20px var(--cyan-glow), 0 0 40px rgba(0,212,255,0.15);
+  --shadow-glow-purple: 0 0 20px var(--purple-glow), 0 0 40px rgba(139,92,246,0.15);
+}
+
+/* ── CSS Reset ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--white);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  color: inherit;
+}
+
+input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cyan-dim);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan);
+}
+
+/* ── Selection Highlight ─────────────────────────────────── */
+::selection {
+  background: rgba(0, 212, 255, 0.3);
+  color: var(--white);
+}
+
+/* ══════════════════════════════════════════════════════════
+   ANIMATION KEYFRAMES
+   ══════════════════════════════════════════════════════════ */
+
+/* Float — vehicle bobbing */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
+  33%       { transform: translateY(-12px) rotate(0.5deg); }
+  66%       { transform: translateY(-6px) rotate(-0.3deg); }
+}
+
+/* Fly — drone traversal */
+@keyframes flyDrone {
+  0%   { transform: translate(105vw, 0px) rotate(3deg); opacity: 0; }
+  5%   { opacity: 1; }
+  48%  { transform: translate(50vw, -30px) rotate(-2deg); }
+  95%  { opacity: 1; }
+  100% { transform: translate(-20vw, 20px) rotate(-5deg); opacity: 0; }
+}
+
+/* Propeller spin */
+@keyframes spinPropeller {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Neon pulse — general glow breathing */
+@keyframes neonPulse {
+  0%, 100% { opacity: 0.7; filter: drop-shadow(0 0 6px currentColor); }
+  50%       { opacity: 1;   filter: drop-shadow(0 0 18px currentColor) drop-shadow(0 0 40px currentColor); }
+}
+
+/* Live dot pulse */
+@keyframes livePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(0, 255, 136, 0);
+    opacity: 0.85;
+  }
+}
+
+/* Star twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.6); }
+}
+
+/* Window lights flicker */
+@keyframes windowFlicker {
+  0%, 89%, 91%, 95%, 100% { opacity: 1; }
+  90%                      { opacity: 0.4; }
+  93%                      { opacity: 0.7; }
+}
+
+/* Road dash animation */
+@keyframes roadDash {
+  from { stroke-dashoffset: 200; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Road glow pulse */
+@keyframes roadGlow {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+/* Vehicle neon underglow */
+@keyframes vehicleGlow {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 12px rgba(0, 212, 255, 0.7))
+      drop-shadow(0 25px 40px rgba(0, 100, 255, 0.4));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 30px rgba(0, 212, 255, 1))
+      drop-shadow(0 30px 60px rgba(0, 100, 255, 0.8))
+      drop-shadow(0 0 60px rgba(139, 92, 246, 0.4));
+  }
+}
+
+/* Shimmer sweep for CTA button */
+@keyframes shimmer {
+  0%   { background-position: -300% center; }
+  100% { background-position: 300% center; }
+}
+
+/* Ripple click effect */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(5); opacity: 0; }
+}
+
+/* Slide-in from bottom */
+@keyframes slideInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Heading text glow */
+@keyframes headingGlow {
+  0%, 100% { text-shadow: 0 0 40px rgba(0, 212, 255, 0.4), 0 0 80px rgba(139, 92, 246, 0.2); }
+  50%       { text-shadow: 0 0 60px rgba(0, 212, 255, 0.7), 0 0 120px rgba(139, 92, 246, 0.4); }
+}
+
+/* Orbit logo ring */
+@keyframes orbitRing {
+  from { transform: rotateX(72deg) rotate(0deg); }
+  to   { transform: rotateX(72deg) rotate(360deg); }
+}
+
+/* Particle float */
+@keyframes particleFloat {
+  0%   { transform: translateY(0)    translateX(0);   opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-120px) translateX(20px); opacity: 0; }
+}
+
+/* Intelligence bar grow */
+@keyframes barGrow {
+  from { width: 0; }
+}
+
+/* Voice listening rings */
+@keyframes voiceRing {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Border travel animation for cards */
+@keyframes borderTravel {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Horizon glow breathe */
+@keyframes horizonGlow {
+  0%, 100% { opacity: 0.25; transform: scaleX(1); }
+  50%       { opacity: 0.45; transform: scaleX(1.1); }
+}
+
+/* Speed lines */
+@keyframes speedLine {
+  from { transform: translateX(0); opacity: 0.8; }
+  to   { transform: translateX(-120px); opacity: 0; }
+}
+
+/* Reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Utility Classes ─────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+}
+
+.text-cyan    { color: var(--cyan); }
+.text-purple  { color: var(--purple); }
+.text-green   { color: var(--green); }
+.text-gold    { color: var(--gold); }
+
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,165 @@
+/* ── Explore Route Button ───────────────────────────────── */
+.explore-btn-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  animation: slideInUp 0.8s ease-out 0.8s both;
+}
+
+.explore-btn {
+  position: relative;
+  width: 100%;
+  height: 58px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  transition:
+    transform var(--transition-spring),
+    box-shadow var(--transition-med),
+    opacity var(--transition-med);
+}
+
+/* Active gradient */
+.explore-btn.active {
+  background: linear-gradient(
+    120deg,
+    #0066ff 0%,
+    #00aaff 30%,
+    #00d4ff 50%,
+    #0099ff 70%,
+    #0044cc 100%
+  );
+  background-size: 300% 100%;
+  box-shadow:
+    0 0 30px rgba(0, 212, 255, 0.5),
+    0 0 60px rgba(0, 102, 255, 0.25),
+    0 4px 20px rgba(0,0,0,0.4);
+  animation: shimmer 3s linear infinite;
+}
+
+/* Inactive/disabled state */
+.explore-btn.inactive {
+  background: linear-gradient(120deg, #1a2040, #1e2850);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Explored state */
+.explore-btn.explored {
+  background: linear-gradient(120deg, #065f46, #047857, #00ff88, #059669, #064e3b);
+  background-size: 300% 100%;
+  box-shadow:
+    0 0 30px rgba(0, 255, 136, 0.5),
+    0 0 60px rgba(0, 255, 136, 0.2),
+    0 4px 20px rgba(0,0,0,0.4);
+  animation: shimmer 3s linear infinite;
+}
+
+/* Shimmer sweep layer */
+.btn-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255,255,255,0.18) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+  pointer-events: none;
+}
+
+.explore-btn.inactive .btn-shimmer { display: none; }
+
+/* Glow halo — idle pulse */
+.btn-glow-halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--radius-full);
+  background: inherit;
+  filter: blur(12px);
+  opacity: 0;
+  z-index: -1;
+  animation: neonPulse 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.explore-btn.active .btn-glow-halo  { opacity: 0.4; }
+.explore-btn.explored .btn-glow-halo { opacity: 0.5; }
+
+/* Button content */
+.btn-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: 100%;
+}
+
+.btn-text {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.btn-arrow {
+  font-size: 1.1rem;
+  color: #fff;
+  transition: transform var(--transition-spring);
+}
+
+/* Ripple */
+.btn-ripple {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Hover effects */
+.explore-btn.active:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow:
+    0 0 45px rgba(0, 212, 255, 0.65),
+    0 0 90px rgba(0, 102, 255, 0.3),
+    0 8px 30px rgba(0,0,0,0.5);
+}
+
+.explore-btn.active:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+.explore-btn.active:active {
+  transform: scale(0.97);
+}
+
+/* Hint text */
+.explore-hint {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  transition: color var(--transition-fast);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (min-width: 480px) {
+  .explore-btn { height: 62px; }
+  .btn-text    { font-size: 1rem; }
+}
+
+@media (min-width: 768px) {
+  .explore-btn { height: 66px; }
+  .btn-text    { font-size: 1.05rem; }
+}

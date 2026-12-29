@@ -1,0 +1,43 @@
+.kdu-page {
+  min-height: 100dvh;
+  padding: 12px 10px 10px;
+  overflow: hidden;
+  color: #f4f8ff;
+  background: #061326;
+  isolation: isolate;
+}
+
+.kdu-page::before { content: ''; position: fixed; z-index: -1; inset: 0; background: radial-gradient(circle at 50% 20%, rgba(19, 69, 111, .28), transparent 52%), linear-gradient(180deg, rgba(1, 11, 27, .1), rgba(1, 8, 20, .56)); pointer-events: none; }
+.kdu-route-header { display: grid; grid-template-columns: 42px 1fr 64px; align-items: center; max-width: 920px; margin: 0 auto; }
+.kdu-back, .kdu-change { border: 1px solid rgba(173, 214, 255, .24); background: rgba(2, 12, 31, .68); color: #f5f9ff; backdrop-filter: blur(12px); }
+.kdu-back { width: 38px; height: 38px; border-radius: 50%; font-size: 1.45rem; }
+.kdu-change { height: 28px; border-radius: 15px; font-size: .65rem; }
+.kdu-route-title { text-align: center; }.kdu-route-title span { display: block; color: #a6c6e9; font-size: .65rem; }.kdu-route-title h1 { margin-top: 6px; font: 600 clamp(1rem, 3vw, 1.4rem) var(--font-display); letter-spacing: -.04em; }.kdu-route-title b { color: #69d7ff; padding: 0 4px; }
+
+.route-map-panel { position: relative; height: clamp(300px, 56vh, 430px); max-width: 920px; margin: 6px auto 8px; overflow: hidden; border: 1px solid rgba(125, 191, 247, .18); border-radius: 14px; background: #0a1e37; box-shadow: inset 0 0 50px rgba(0, 0, 0, .3), 0 18px 45px rgba(0, 0, 0, .22); }
+.kdu-leaflet-map, .kdu-leaflet-map .leaflet-container { width: 100%; height: 100%; background: #0a1e37; }
+.kdu-leaflet-map .leaflet-tile { filter: brightness(.52) saturate(.62) hue-rotate(165deg) contrast(1.08); }
+.kdu-leaflet-map .leaflet-control-attribution { display: none; }
+.kdu-leaflet-map .leaflet-overlay-pane path.kdu-route-glow { filter: drop-shadow(0 0 5px rgba(0, 212, 255, .95)) drop-shadow(0 0 12px rgba(0, 140, 255, .55)); }
+.kdu-map-marker { display: grid; place-items: center; border: 0; background: transparent; }
+.kdu-map-marker span { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; font: 700 9px var(--font-display); }
+.kdu-origin-marker span { border: 2px solid #a9f4ff; background: #168bbb; color: white; box-shadow: 0 0 12px #00d4ff; }
+.kdu-stop-marker span { width: 16px; height: 16px; border: 2px solid #9ddfff; background: #1876c4; color: white; box-shadow: 0 0 12px #218eff; }
+.kdu-destination-marker span { width: 25px; height: 25px; border: 2px solid #f0c5ff; background: #7044a5; color: #fff0ff; box-shadow: 0 0 13px #c16aff, 0 0 28px rgba(194, 83, 255, .75); }
+.map-label { position: absolute; z-index: 500; color: rgba(231, 243, 255, .9); font: 600 .65rem var(--font-display); letter-spacing: .08em; text-shadow: 0 1px 4px #06152b; }.map-label-origin { left: 11%; top: 62%; }.map-label-destination { right: 16%; top: 19%; }.map-zoom { position: absolute; z-index: 500; right: 12px; bottom: 15px; color: #dcecff; font-size: .62rem; }
+
+.kdu-route-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 980px); margin: 0 auto; }
+.kdu-route-card { position: relative; min-width: 0; min-height: 104px; overflow: hidden; padding: 10px 12px 9px; text-align: left; color: #fff; border: 1px solid rgba(119, 179, 239, .34); border-radius: 10px; background: linear-gradient(135deg, rgba(7, 39, 76, .97), rgba(3, 17, 39, .95)); box-shadow: inset 0 1px rgba(255, 255, 255, .1), 0 8px 20px rgba(0, 0, 0, .2); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.kdu-route-card-image, .kdu-route-card-overlay { position: absolute; inset: 0; pointer-events: none; }
+.kdu-route-card-image { background-position: center; background-size: cover; opacity: .72; filter: saturate(.9) contrast(1.04); }
+.kdu-route-card-overlay { background: linear-gradient(90deg, rgba(3, 17, 39, .92) 0%, rgba(3, 17, 39, .72) 46%, rgba(3, 17, 39, .3) 100%), linear-gradient(0deg, rgba(3, 17, 39, .84), transparent 65%); }
+.kdu-route-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--route-color); box-shadow: 0 0 12px var(--route-color); }
+.kdu-route-card:hover { transform: translateY(-2px); border-color: var(--route-color); box-shadow: 0 0 16px color-mix(in srgb, var(--route-color) 30%, transparent); }
+.kdu-route-card.cyan { --route-color: #00e5d0; }.kdu-route-card.violet { --route-color: #d49cff; }.kdu-route-card.green { --route-color: #6bffc2; }
+.kdu-route-card-top, .kdu-route-card-main, .kdu-route-card-bottom { position: relative; z-index: 1; }.kdu-route-card-top, .kdu-route-card-bottom { display: flex; align-items: center; justify-content: space-between; }.kdu-route-label { color: var(--route-color); font: 700 .58rem var(--font-display); letter-spacing: .04em; white-space: nowrap; }.kdu-route-label b { margin-right: 4px; font-size: .7rem; }.kdu-route-arrow { color: #c9e5f7; font-size: 1.05rem; line-height: 1; }.kdu-route-card-main { display: flex; align-items: baseline; gap: 7px; margin-top: 9px; padding-right: 52px; }.kdu-route-card-main strong { font: 600 1.7rem/.85 var(--font-display); letter-spacing: -.04em; white-space: nowrap; }.kdu-route-card-main small { color: #abc9ea; font-size: .48rem; letter-spacing: 0; }.kdu-route-card-main > span { color: #c5d8e9; font-size: .54rem; white-space: nowrap; }.kdu-route-card-bottom { margin-top: 9px; padding-right: 2px; }.kdu-route-card-bottom > b { font-size: .68rem; white-space: nowrap; }.kdu-route-detail { color: #c2d8d5; font-size: .48rem; white-space: nowrap; }.kdu-vehicle { position: absolute; z-index: 0; right: 7px; bottom: 23px; width: 42px; height: 16px; opacity: .84; border-bottom: 2px solid var(--route-color); border-radius: 50%; transform: rotate(-4deg); filter: drop-shadow(0 0 4px var(--route-color)); }.kdu-vehicle::before { content: ''; position: absolute; left: 7px; top: 1px; width: 26px; height: 10px; border: 1px solid var(--route-color); border-radius: 12px 12px 4px 4px; background: linear-gradient(135deg, rgba(213, 253, 255, .75), rgba(12, 92, 137, .3)); }.kdu-vehicle::after { content: ''; position: absolute; left: 13px; bottom: -4px; width: 5px; height: 5px; border-radius: 50%; background: var(--route-color); box-shadow: 16px 0 var(--route-color); }.kdu-vehicle.rail { transform: rotate(-3deg) scaleX(1.15); }.kdu-vehicle.rail::before { border-radius: 4px; }.kdu-vehicle.shuttle::before { width: 28px; border-radius: 3px; }.kdu-vehicle.shuttle::after { left: 10px; }
+
+.kdu-shortcuts { display: none; }
+
+@keyframes drawKduRoute { from { stroke-dashoffset: 540; opacity: .2; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes mapPinFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (min-width: 700px) { .kdu-page { padding: 18px 26px 24px; }.kdu-route-card { min-height: 96px; }.kdu-vehicle { right: 24px; bottom: 24px; } }

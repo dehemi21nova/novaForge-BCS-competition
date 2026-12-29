@@ -1,0 +1,278 @@
+/* ── Journey Intelligence Panel ─────────────────────────── */
+.journey-intel {
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+  animation: slideInUp 0.8s ease-out 0.7s both;
+}
+
+.journey-intel.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.intel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.intel-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intel-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: livePulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.intel-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.intel-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid;
+  background: rgba(255,255,255,0.03);
+  text-transform: capitalize;
+}
+
+/* ── Destination ──────────────────────────────────────────── */
+.intel-dest {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.intel-dest-label {
+  font-size: 0.72rem;
+  color: var(--white-dim);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+
+.intel-dest-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--white);
+  font-style: italic;
+}
+
+/* ── Route visualization ──────────────────────────────────── */
+.route-vis {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: 6px;
+}
+
+.route-node {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.route-node-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.route-path {
+  flex: 1;
+  position: relative;
+  height: 4px;
+}
+
+.route-line-animated {
+  stroke-dashoffset: 200;
+  animation: routeLineGrow 1.5s ease-out 0.8s forwards;
+}
+
+@keyframes routeLineGrow {
+  to { stroke-dashoffset: 0; }
+}
+
+.route-pulse {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 0;
+  animation: routePulseMove 2.5s ease-in-out infinite 1.5s;
+  filter: blur(1px);
+}
+
+@keyframes routePulseMove {
+  0%   { left: 0;    opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: calc(100% - 8px); opacity: 0; }
+}
+
+.intel-route-name {
+  font-size: 0.72rem;
+  color: var(--white-dim);
+  margin-bottom: var(--space-md);
+  font-style: italic;
+}
+
+/* ── Metrics ──────────────────────────────────────────────── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  text-align: center;
+  animation: slideInUp 0.6s ease-out var(--delay, 0s) both;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.metric-card:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.metric-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 0.62rem;
+  color: var(--white-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.metric-unit {
+  font-size: 0.65rem;
+  font-weight: 500;
+  margin-left: 1px;
+}
+
+/* ── Confidence bar ───────────────────────────────────────── */
+.intel-confidence {
+  margin-bottom: var(--space-md);
+}
+
+.intel-confidence-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--white-dim);
+  margin-bottom: 6px;
+}
+
+.intel-bar-track {
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.intel-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  animation: barGrow 1s ease-out 1s both;
+  box-shadow: 0 0 8px currentColor;
+  transition: width var(--transition-slow);
+}
+
+/* ── ETA ──────────────────────────────────────────────────── */
+.intel-eta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: var(--space-md);
+}
+
+.intel-eta-label {
+  font-size: 0.78rem;
+  color: var(--white-dim);
+  font-weight: 500;
+}
+
+.intel-eta-value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ── Live status ──────────────────────────────────────────── */
+.intel-live-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.35);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: livePulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .journey-intel { padding: var(--space-xl); }
+  .metric-value  { font-size: 1rem; }
+}
