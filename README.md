@@ -1,173 +1,189 @@
-# novaForge 🚀
+# 🚀 novaForge — Smart Mobility Platform
 
-> **Where next?** — One destination. Every journey connected.
+> **Where next?** One destination. Every journey connected.
 
-A futuristic smart mobility platform frontend built for university/technology competitions.
+A competition-oriented smart mobility frontend exploring destination discovery, journey visualization and an immersive travel interface. novaForge combines an animated city scene, responsive design and a Leaflet map demonstration.
+
+**Status:** Interactive frontend prototype · Route data simulated · No new deployment
 
 ---
 
-## Tech Stack
+## Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [How the journey experience works](#how-the-journey-experience-works)
+- [System architecture](#system-architecture)
+- [Technology stack](#technology-stack)
+- [Project structure](#project-structure)
+- [Installation](#installation)
+- [Interaction guide](#interaction-guide)
+- [API integration](#api-integration)
+- [Validation](#validation)
+- [Troubleshooting](#troubleshooting)
+
+## Overview
+
+novaForge is designed as a visual smart mobility concept for a university or technology competition. It brings destination search, journey exploration and a simulated route display into a single React application.
+
+It is a **frontend demonstration**, not a verified real-time navigation or transport booking service.
+
+## Features
+
+| Feature | Implementation |
+| --- | --- |
+| Destination discovery | Search input, suggestions and destination cards |
+| Animated city | Layered illustration, animated vehicles and desktop parallax |
+| Journey intelligence | Frontend journey metrics and exploration state |
+| KDU journey flow | A dedicated destination page with a transition to the live journey demonstration |
+| Map visualization | React Leaflet, route geometry and OpenStreetMap tiles |
+| Simulated vehicle tracking | Time-based animation along predefined route coordinates |
+| Responsive interface | Desktop layout, mobile navigation and CSS design tokens |
+| Voice control visual | A simulated listening state; no speech recognition service is connected |
+
+## How the journey experience works
+
+### 1. Destination discovery and state
+
+`App.jsx` stores the search query, selected destination, active page, journey exploration state and pointer position. Destination cards can populate the search and the KDU card opens its dedicated journey page.
+
+### 2. Smart journey demonstration
+
+The KDU journey page can transition into `LiveJourneyPage.jsx`, which renders `LiveJourneyMap.tsx`. The map uses predefined route coordinates, interpolation and timed progress to move a vehicle marker and update the remaining route.
+
+Map controls support following the vehicle, recentering and fitting the route. Route progress and estimated remaining time are simulated from the demonstration timeline, not obtained from live GPS or transport APIs.
+
+### 3. Visual experience
+
+Glassmorphism-inspired panels, dark navy backgrounds, neon accents and motion effects create the competition interface. Desktop mouse movement adds parallax when applicable; the application checks reduced-motion preferences.
+
+### 4. Extension points
+
+The code includes a travel-mode component and profile/accessibility page component. The current application entry point does not render these as separate active pages. They are extension points, not fully integrated user-facing features.
+
+## System architecture
+
+```mermaid
+flowchart TD
+    A[User interaction] --> B[React App state]
+    B --> C[Search and destination cards]
+    B --> D[Journey intelligence]
+    B --> E[KDU journey page]
+    E --> F[Live journey page]
+    F --> G[React Leaflet map]
+    H[Predefined route coordinates] --> G
+    I[Timed interpolation] --> G
+    J[OpenStreetMap tiles] --> G
+    G --> K[Vehicle and route visualization]
+```
+
+## Technology stack
 
 | Layer | Technology |
-|-------|-----------|
-| Framework | React 18 + Vite 5 |
-| Styling | Pure CSS3 (no UI library) |
-| Fonts | Orbitron (display) + Inter (body) |
-| Animation | CSS keyframes + JS parallax |
-| Build | Vite |
+| --- | --- |
+| Frontend | React 18 |
+| Build | Vite 5 |
+| Languages | JavaScript, TypeScript/TSX map component, CSS |
+| Map rendering | Leaflet, React Leaflet |
+| Map background | OpenStreetMap tiles |
+| Styling | CSS custom properties and visual design tokens |
+| Motion | CSS keyframes, JavaScript pointer tracking and route interpolation |
+| Fonts | Orbitron and Inter |
 
----
+See [package.json](package.json) for exact dependencies.
 
-## Quick Start
+## Project structure
+
+```text
+novaForge-BCS-competition/
+├── public/images/
+├── src/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── main.jsx
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── HeroSection.jsx
+│   │   ├── AnimatedCity.jsx
+│   │   ├── SearchBar.jsx
+│   │   ├── QuickDestinations.jsx
+│   │   ├── JourneyIntelligence.jsx
+│   │   ├── ExploreRouteButton.jsx
+│   │   ├── KduJourneyPage.jsx
+│   │   ├── LiveJourneyPage.jsx
+│   │   ├── LiveJourneyMap.tsx
+│   │   ├── MobileBottomNav.jsx
+│   │   ├── TravelModes.jsx
+│   │   └── ProfileAccessibilityPage.jsx
+│   └── styles/
+├── index.html
+├── vite.config.js
+└── package.json
+```
+
+## Installation
+
+Requirements: Node.js 24 (recommended for the repository CI), npm and Git.
 
 ```bash
-# 1. Install dependencies
-npm install
-
-# 2. Start development server
+git clone https://github.com/dehemi21nova/novaForge-BCS-competition.git
+cd novaForge-BCS-competition
+npm ci
 npm run dev
-
-# 3. Open in browser
-# → http://localhost:5173
 ```
 
-### Open in VS Code
-```bash
-code .
-```
+Open the local URL displayed by Vite (usually `http://localhost:5173`).
 
----
+## Interaction guide
 
-## Project Structure
+| Interaction | Current behavior |
+| --- | --- |
+| Select a regular destination | Populate the search state |
+| Select KDU | Open the dedicated journey page |
+| Select the smart journey on that page | Open the live journey demonstration |
+| Explore a destination | Mark the search as explored; actual routing is not connected |
+| Click voice control | Show a temporary listening animation |
+| Move the pointer on supported desktop settings | Update the hero parallax |
+| Use map controls | Follow, recenter or fit the simulated route |
 
-```
-novaForge/
-├── index.html                    # Root HTML (fonts loaded here)
-├── vite.config.js                # Vite configuration
-├── package.json
-└── src/
-    ├── main.jsx                  # React entry point
-    ├── App.jsx                   # Root component (all state)
-    ├── App.css                   # App layout + grid
-    ├── styles/
-    │   ├── global.css            # Design tokens, resets, all keyframes
-    │   ├── Navbar.css
-    │   ├── HeroSection.css
-    │   ├── AnimatedCity.css
-    │   ├── SearchBar.css
-    │   ├── QuickDestinations.css
-    │   ├── TravelModes.css
-    │   ├── JourneyIntelligence.css
-    │   ├── ExploreRouteButton.css
-    │   └── MobileBottomNav.css
-    └── components/
-        ├── Navbar.jsx            # Top navigation + logo + live indicator
-        ├── HeroSection.jsx       # Full-viewport hero wrapper
-        ├── AnimatedCity.jsx      # SVG city scene (buildings, vehicle, drone)
-        ├── SearchBar.jsx         # Glassmorphism search with voice
-        ├── QuickDestinations.jsx # 3 destination cards
-        ├── TravelModes.jsx       # 4 mode buttons (Fastest/Greenest/…)
-        ├── JourneyIntelligence.jsx # Metrics + route visualization
-        ├── ExploreRouteButton.jsx  # Animated gradient CTA
-        └── MobileBottomNav.jsx     # Fixed bottom nav (mobile only)
-```
+## API integration
 
----
+`handleExploreRoute` in [App.jsx](src/App.jsx) is the existing route-planning extension point. It currently updates frontend state and logs the selected destination and mode; it does not make a real route-planning request.
 
-## Key Features
+A future backend integration would need to return validated route coordinates, durations and transport information, and distinguish live data from simulations. Real speech recognition and GPS tracking would also require separate implementation and user permission.
 
-### 🎨 Design
-- **Glassmorphism** panels with blur + border effects
-- **Neon** cyan / electric blue / purple / green color system
-- **Dark navy** (#050a18) futuristic background
-- **Orbitron** display font for sci-fi feel
-- CSS custom properties (design tokens) throughout
+The map background requests OpenStreetMap tiles over the network; production usage should follow the tile provider's applicable usage requirements.
 
-### ✨ Animations
-| Element | Effect |
-|---------|--------|
-| Vehicle | Float + glow pulse (CSS keyframes) |
-| Drone | Fly across viewport (18s loop) |
-| Rotor blades | Spin animation |
-| City windows | Flicker + glow |
-| Road lines | Dash + glow pulse |
-| Stars | Twinkle (seeded random positions) |
-| Search bar | Glow expand on focus |
-| Destination cards | Scale + glow + lift on hover |
-| CTA button | Shimmer sweep + pulse halo |
-| Nav live dot | Expand ring pulse |
-| Route vis | Animated path grow |
-| Parallax | Mouse-tracking (desktop) |
-
-### 📱 Responsive Breakpoints
-| Breakpoint | Layout |
-|------------|--------|
-| < 480px | Mobile single-column |
-| 480–767px | Wider mobile |
-| 768–1023px | Tablet, no bottom nav |
-| 1024–1279px | Desktop 2-column grid |
-| 1280–1599px | Wide desktop |
-| ≥ 1600px | Ultra-wide, max padding |
-
-### ♿ Accessibility
-- `aria-label` on all interactive elements
-- `aria-current="page"` for active nav
-- `aria-pressed` for toggle buttons
-- `aria-checked` for radio-style mode selection
-- `prefers-reduced-motion` respected (all animations disabled)
-- Keyboard navigable
-- Semantic HTML (`header`, `main`, `nav`, `section`, `h1`-`h2`)
-
----
-
-## Interactions
-
-| Action | Result |
-|--------|--------|
-| Click destination card | Fills search bar |
-| Click travel mode | Activates that mode (color-matched) |
-| Type + Enter in search | Triggers explore |
-| Click voice button | Listening animation (4s) |
-| Click "Explore Route" | Marks route as explored |
-| Mouse move (desktop) | Parallax on hero layers |
-| Mobile hamburger | Slide-down nav menu |
-
----
-
-## Connecting to a Real API
-
-The `handleExploreRoute` function in `App.jsx` is the integration point:
-
-```js
-const handleExploreRoute = () => {
-  if (searchQuery.trim()) {
-    // Replace console.log with your API call:
-    fetch('/api/route', {
-      method: 'POST',
-      body: JSON.stringify({
-        destination: searchQuery,
-        mode: selectedMode,
-      }),
-    })
-    .then(r => r.json())
-    .then(data => {
-      // Update JourneyIntelligence with real data
-    });
-  }
-};
-```
-
----
-
-## Build for Production
+## Validation
 
 ```bash
 npm run build
-# Output: dist/ folder — deploy anywhere
+npm run preview
 ```
 
----
+The resulting production bundle is generated in `dist/` when the build succeeds. The existing project has no separate lint or automated test script defined in its package manifest. Check the repository's CI build and test the flows below locally.
 
-## License
+### Manual review checklist
 
-Built for novaForge Smart Mobility Platform · Competition Edition 2026
+- Destination search and KDU navigation.
+- Map loading, following and reset controls.
+- Simulated route animation and back navigation.
+- Mobile and desktop layouts.
+- Reduced-motion behavior and keyboard interaction.
+
+Add actual application screenshots to this README after capturing the verified local experience. Existing destination photography is not represented as a screenshot of the application.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Map tiles are blank | Confirm network access to the tile service and review browser errors. |
+| Route does not use current traffic | Route and progress are intentionally simulated. |
+| Voice does not transcribe speech | The current voice feature is a visual listening state only. |
+| Build fails | Install locked dependencies with `npm ci` and inspect the Vite output. |
+
+## Project credit
+
+novaForge Smart Mobility Platform · Competition Edition 2026.
+
+The existing competition attribution is retained; no new software license or team attribution is asserted by this documentation update.
