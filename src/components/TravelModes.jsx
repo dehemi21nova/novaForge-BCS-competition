@@ -72,7 +72,7 @@ const TravelModes = ({ selectedMode, onSelect }) => (
       Travel Mode
     </h2>
 
-    <div className="modes-grid" role="radiogroup" aria-label="Select travel mode">
+    <div className="modes-grid" role="group" aria-label="Select travel mode">
       {MODES.map((mode) => {
         const isActive = selectedMode === mode.id;
         return (
@@ -85,8 +85,8 @@ const TravelModes = ({ selectedMode, onSelect }) => (
               '--mode-bg':    mode.bg,
             }}
             onClick={() => onSelect(mode.id)}
-            role="radio"
-            aria-checked={isActive}
+            type="button"
+            aria-pressed={isActive}
             aria-label={`${mode.label} travel mode`}
           >
             {/* Active ring */}

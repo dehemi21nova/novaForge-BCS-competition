@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import '../styles/Navbar.css';
 
 /* Saturn ring SVG logo icon */
@@ -35,8 +35,9 @@ const NAV_LINKS = [
   { id: 'profile',      label: 'Profile' },
 ];
 
-const Navbar = ({ activeNavItem, onNavItemClick }) => {
+const Navbar = ({ activeNavItem, onNavItemClick, onLaunch }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
 
   const handleNavClick = (id) => {
     onNavItemClick(id);
@@ -44,16 +45,16 @@ const Navbar = ({ activeNavItem, onNavItemClick }) => {
   };
 
   return (
-    <header className="navbar" role="banner">
+    <header className="navbar" role="banner" onKeyDown={(event) => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuButton.current?.focus(); } }}>
       <div className="navbar-inner">
 
         {/* ── Brand ─────────────────────────── */}
         <div className="navbar-brand">
           <LogoIcon />
           <span className="navbar-brand-name">novaForge</span>
-          <div className="navbar-live" aria-label="Network status: Live">
+          <div className="navbar-live" aria-label="Competition prototype">
             <span className="live-dot" aria-hidden="true" />
-            <span className="live-text">Network Live</span>
+            <span className="live-text">Demo mode</span>
           </div>
         </div>
 
@@ -77,16 +78,18 @@ const Navbar = ({ activeNavItem, onNavItemClick }) => {
 
         {/* ── Right actions ─────────────────── */}
         <div className="navbar-actions">
-          <button className="navbar-cta" aria-label="Launch novaForge">
+          <button className="navbar-cta" type="button" onClick={onLaunch} aria-label="Launch novaForge">
             Launch
           </button>
 
           {/* Mobile hamburger */}
           <button
+            ref={menuButton}
             className={`hamburger ${menuOpen ? 'open' : ''}`}
             onClick={() => setMenuOpen(prev => !prev)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
+            aria-controls={menuOpen ? "nova-mobile-menu" : undefined}
           >
             <span /><span /><span />
           </button>
@@ -94,24 +97,21 @@ const Navbar = ({ activeNavItem, onNavItemClick }) => {
       </div>
 
       {/* ── Mobile Dropdown ───────────────── */}
-      <nav
-        className={`navbar-mobile-menu ${menuOpen ? 'open' : ''}`}
-        aria-label="Mobile navigation"
-        aria-hidden={!menuOpen}
-      >
+      {menuOpen && <nav id="nova-mobile-menu" className="navbar-mobile-menu open" aria-label="Mobile navigation">
         <ul>
           {NAV_LINKS.map(({ id, label }) => (
             <li key={id}>
               <button
                 className={`mobile-nav-link ${activeNavItem === id ? 'active' : ''}`}
                 onClick={() => handleNavClick(id)}
+                aria-current={activeNavItem === id ? 'page' : undefined}
               >
                 {label}
               </button>
             </li>
           ))}
         </ul>
-      </nav>
+      </nav>}
     </header>
   );
 };

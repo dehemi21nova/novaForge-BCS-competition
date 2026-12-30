@@ -3,8 +3,6 @@
    Design System: Futuristic Smart Mobility
    ============================================================ */
 
-/* Google Fonts fallback (loaded in index.html) */
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 
 /* ── CSS Design Tokens ───────────────────────────────────── */
 :root {
@@ -317,8 +315,10 @@ ul, ol {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
@@ -357,3 +357,7 @@ ul, ol {
   white-space: nowrap;
   border: 0;
 }
+html.large-text { font-size: 112.5%; }
+:where(button, a, input, [tabindex]):focus-visible { outline: 2px solid #9defff; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

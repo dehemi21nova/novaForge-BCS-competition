@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useMemo, useState } from 'react';
+import React, { useRef, useEffect, useMemo, useState, useId } from 'react';
 import '../styles/SearchBar.css';
 
 const SearchIcon = () => (
@@ -26,94 +26,86 @@ const MicIcon = ({ active }) => (
   </svg>
 );
 
-const SearchBar = ({ value, onChange, suggestions = [], onSelectSuggestion, isVoiceActive, onVoiceToggle, onExplore }) => {
+export default function SearchBar({ value, onChange, suggestions = [], onSelectSuggestion, onExplore }) {
   const inputRef = useRef(null);
+  const listId = useId();
   const [isFocused, setIsFocused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [voicePreview, setVoicePreview] = useState(false);
 
   useEffect(() => {
-    if (!isVoiceActive) return;
-    const timeout = setTimeout(() => {
-      inputRef.current?.focus();
-    }, 4100);
+    if (!voicePreview) return;
+    const timeout = setTimeout(() => setVoicePreview(false), 4000);
     return () => clearTimeout(timeout);
-  }, [isVoiceActive]);
+  }, [voicePreview]);
 
   const filteredSuggestions = useMemo(() => {
-    if (!suggestions.length) return [];
     const query = value.trim().toLowerCase();
-    if (!query) return suggestions.slice(0, 5);
-    return suggestions.filter((item) => item.toLowerCase().includes(query)).slice(0, 5);
+    return suggestions.filter((item) => !query || item.toLowerCase().includes(query)).slice(0, 5);
   }, [suggestions, value]);
+  const expanded = isFocused && filteredSuggestions.length > 0;
+  const activeOption = expanded && activeIndex >= 0 ? filteredSuggestions[activeIndex] : undefined;
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') onExplore();
-  };
-
-  const handleSuggestionSelect = (suggestion) => {
+  function selectSuggestion(suggestion) {
     setIsFocused(false);
-    onSelectSuggestion ? onSelectSuggestion(suggestion) : onChange(suggestion);
-  };
+    setActiveIndex(-1);
+    onSelectSuggestion(suggestion);
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === 'Escape') {
+      setIsFocused(false);
+      setActiveIndex(-1);
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (!filteredSuggestions.length) return;
+      event.preventDefault();
+      setIsFocused(true);
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      setActiveIndex((previous) => previous === -1
+        ? (direction === 1 ? 0 : filteredSuggestions.length - 1)
+        : (previous + direction + filteredSuggestions.length) % filteredSuggestions.length);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      if (activeOption) selectSuggestion(activeOption);
+      else {
+        setIsFocused(false);
+        onExplore();
+      }
+    }
+  }
 
   return (
     <div className={`search-bar-wrapper glass ${isFocused ? 'focused' : ''}`} role="search">
-      <span className="search-icon" aria-hidden="true">
-        <SearchIcon />
-      </span>
-
-      <input
-        ref={inputRef}
-        type="text"
-        className="search-input"
-        placeholder="Where do you want to go?"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
+      <span className="search-icon" aria-hidden="true"><SearchIcon /></span>
+      <input id="destination-search" ref={inputRef} type="text" className="search-input"
+        placeholder="Where do you want to go?" value={value}
+        onChange={(event) => { onChange(event.target.value); setActiveIndex(-1); setIsFocused(true); setVoicePreview(false); }}
         onFocus={() => setIsFocused(true)}
-        onBlur={() => setTimeout(() => setIsFocused(false), 120)}
+        onBlur={() => { setIsFocused(false); setActiveIndex(-1); }}
         onKeyDown={handleKeyDown}
-        aria-label="Search destination"
-        autoComplete="off"
-        spellCheck="false"
-      />
-
+        role="combobox" aria-label="Search destination" aria-autocomplete="list"
+        aria-expanded={expanded} aria-controls={expanded ? listId : undefined}
+        aria-activedescendant={activeOption ? `${listId}-${activeIndex}` : undefined}
+        autoComplete="off" spellCheck="false" />
       {value && (
-        <button
-          className="search-clear"
-          onClick={() => onChange('')}
-          aria-label="Clear search"
-          type="button"
-        >
-          ✕
-        </button>
+        <button className="search-clear" type="button" aria-label="Clear search" onClick={() => {
+          onChange(''); setActiveIndex(-1); inputRef.current?.focus();
+        }}>✕</button>
       )}
-
       <span className="search-divider" aria-hidden="true" />
-
-      <button
-        className={`search-voice-btn ${isVoiceActive ? 'active' : ''}`}
-        onClick={onVoiceToggle}
-        aria-label={isVoiceActive ? 'Stop voice search' : 'Start voice search'}
-        aria-pressed={isVoiceActive}
-        type="button"
-      >
-        {isVoiceActive && (
-          <>
-            <span className="voice-ring voice-ring-1" aria-hidden="true" />
-            <span className="voice-ring voice-ring-2" aria-hidden="true" />
-          </>
-        )}
-        <MicIcon active={isVoiceActive} />
+      <button className={`search-voice-btn ${voicePreview ? 'active' : ''}`}
+        onClick={() => setVoicePreview((preview) => !preview)}
+        aria-label="Preview voice search" aria-pressed={voicePreview} type="button">
+        {voicePreview && <><span className="voice-ring voice-ring-1" aria-hidden="true" /><span className="voice-ring voice-ring-2" aria-hidden="true" /></>}
+        <MicIcon active={voicePreview} />
       </button>
-
-      {isFocused && filteredSuggestions.length > 0 && (
-        <div className="search-suggestions" role="listbox" aria-label="Destination suggestions">
-          {filteredSuggestions.map((suggestion) => (
-            <button
-              key={suggestion}
-              type="button"
-              className="search-suggestion"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => handleSuggestionSelect(suggestion)}
-            >
+      {voicePreview && <p className="voice-preview-message" role="status">Voice input is a concept preview. Type a destination to continue.</p>}
+      {expanded && (
+        <div id={listId} className="search-suggestions" role="listbox" aria-label="Destination suggestions">
+          {filteredSuggestions.map((suggestion, index) => (
+            <button id={`${listId}-${index}`} key={suggestion} type="button" role="option"
+              aria-selected={index === activeIndex} tabIndex={-1} className="search-suggestion"
+              onPointerDown={(event) => event.preventDefault()} onClick={() => selectSuggestion(suggestion)}>
               {suggestion}
             </button>
           ))}
@@ -121,6 +113,4 @@ const SearchBar = ({ value, onChange, suggestions = [], onSelectSuggestion, isVo
       )}
     </div>
   );
-};
-
-export default SearchBar;
+}

@@ -292,3 +292,12 @@
   .live-map-controls { right: 12px; bottom: 42px; flex-direction: column; align-items: flex-end; }
   .live-map-controls button { padding: 7px 8px; }
 }
+
+.live-map { position: relative; inset: auto; overflow: hidden; max-width: 1000px; margin: 0 auto; height: clamp(380px, 58vh, 520px); border: 1px solid #7adeff38; border-radius: 16px; }
+.live-map-status { top: 14px; left: 14px; width: 180px; }
+.live-status-heading, .live-status-muted, .live-map-status dl div { font-size: .72rem; }
+.live-map .leaflet-control-zoom { margin: 14px 14px 0 0; }
+.live-map-controls { bottom: 32px; }
+.live-map-controls button { min-height: 40px; font-size: .76rem; }
+.live-map-fallback { top: auto; left: 10px; bottom: 30px; right: auto; transform: none; max-width: 142px; font-size: .7rem; }
+@media (max-width: 500px) { .live-map-status { width: 148px; padding: 10px; } .live-map-status dl div { font-size: .64rem; } .live-map-controls { gap: 8px; } }

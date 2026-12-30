@@ -1,154 +1,168 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import HeroSection from './components/HeroSection.jsx';
-import SearchBar from './components/SearchBar.jsx';
 import QuickDestinations from './components/QuickDestinations.jsx';
 import JourneyIntelligence from './components/JourneyIntelligence.jsx';
+import TravelModes from './components/TravelModes.jsx';
 import ExploreRouteButton from './components/ExploreRouteButton.jsx';
 import MobileBottomNav from './components/MobileBottomNav.jsx';
-import KduJourneyPage from './components/KduJourneyPage.jsx';
-import LiveJourneyPage from './components/LiveJourneyPage.jsx';
+import { DEMO_ROUTES, normalizeDestination } from './data/demoJourney.js';
 import './App.css';
 
-const destinationSuggestions = [
-  'KDU Ratmalana',
-  'Colombo Fort',
-  'City Hub',
-  'Airport',
-  'Home',
-];
+// Load Leaflet and secondary screens only when they are needed.
+const KduJourneyPage = lazy(() => import('./components/KduJourneyPage.jsx'));
+const LiveJourneyPage = lazy(() => import('./components/LiveJourneyPage.jsx'));
+const ProfileAccessibilityPage = lazy(() => import('./components/ProfileAccessibilityPage.jsx'));
 
-const App = () => {
-  const [searchQuery, setSearchQuery]               = useState('');
+const destinationSuggestions = ['KDU Ratmalana', 'Colombo Fort', 'City Hub', 'Airport', 'Home'];
+const DEFAULT_SETTINGS = { 'step-free': true, voice: true, 'large-text': false, 'minimum-walking': false };
+const SETTINGS_KEY = 'novaforge-accessibility';
+
+function readSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+    return Object.fromEntries(Object.entries(DEFAULT_SETTINGS).map(([id, value]) => [
+      id, typeof saved?.[id] === 'boolean' ? saved[id] : value,
+    ]));
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}
+
+export default function App() {
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedDestination, setSelectedDestination] = useState(null);
-  const [selectedMode, setSelectedMode]             = useState('smart');
-  const [isVoiceActive, setIsVoiceActive]           = useState(false);
-  const [activeNavItem, setActiveNavItem]           = useState('home');
-  const [mousePosition, setMousePosition]           = useState({ x: 0, y: 0 });
-  const [routeExplored, setRouteExplored]           = useState(false);
-  const [activePage, setActivePage]                 = useState('home');
-
-  /* Parallax mouse tracking (desktop only) */
-  const handleMouseMove = useCallback((e) => {
-    const x = (e.clientX / window.innerWidth  - 0.5) * 2; // -1 to 1
-    const y = (e.clientY / window.innerHeight - 0.5) * 2; // -1 to 1
-    setMousePosition({ x, y });
-  }, []);
+  const [selectedMode, setSelectedMode] = useState('smart');
+  const [routeExplored, setRouteExplored] = useState(false);
+  const [activeNavItem, setActiveNavItem] = useState('home');
+  const [activePage, setActivePage] = useState('home');
+  const [activeRoute, setActiveRoute] = useState(DEMO_ROUTES[0]);
+  const [navigationRequest, setNavigationRequest] = useState(null);
+  const [settings, setSettings] = useState(readSettings);
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* storage may be disabled */ }
+    document.documentElement.classList.toggle('large-text', settings['large-text']);
+    return () => document.documentElement.classList.remove('large-text');
+  }, [settings]);
 
-    if (mq.matches && !prefersReducedMotion.matches) {
-      window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    }
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [handleMouseMove]);
+  useEffect(() => {
+    if (!navigationRequest || activePage !== 'home') return;
+    const frame = requestAnimationFrame(() => {
+      const { target, focus } = navigationRequest;
+      if (target === 'top') {
+        window.scrollTo(0, 0);
+        return;
+      }
+      const element = document.getElementById(target);
+      if (!element) return;
+      element.scrollIntoView({ block: 'start' });
+      if (focus) element.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [navigationRequest, activePage]);
 
-  /* Destination selection → fill search bar */
-  const handleDestinationSelect = (destination) => {
-    if (destination && destination.id === 'kdu') {
-      setActivePage('kdu');
-      return;
-    }
+  useEffect(() => {
+    if (activePage !== 'home') window.scrollTo(0, 0);
+  }, [activePage]);
 
-    const destinationName = destination?.name || destination;
-    const selectedId = destination?.id || destinationName.toLowerCase().replace(/\s+/g, '-');
+  const navigateHome = (target = 'top', item = 'home', focus = false) => {
+    setActivePage('home');
+    setActiveNavItem(item);
+    setNavigationRequest({ target, focus });
+  };
 
-    setSelectedDestination(selectedId);
-    setSearchQuery(destinationName);
+  const handleSearchChange = (value) => {
+    setSearchQuery(value);
+    setSelectedDestination(null);
     setRouteExplored(false);
   };
 
-  const handleBackToHome = () => {
-    setActivePage('home');
+  const handleDestinationSelect = (destination) => {
+    const { id, name } = normalizeDestination(destination);
+    if (!name) return;
+    setSelectedDestination(id);
+    setSearchQuery(name);
+    setRouteExplored(false);
+    if (id === 'kdu') {
+      setActivePage('kdu');
+      setActiveNavItem('routes');
+    }
+  };
+
+  const handleExploreRoute = () => {
+    const { id, name } = normalizeDestination(searchQuery);
+    if (!name) return;
+    setSelectedDestination(id);
+    setSearchQuery(name);
+    setRouteExplored(true);
+    if (id === 'kdu') {
+      setActivePage('kdu');
+      setActiveNavItem('routes');
+    } else {
+      navigateHome('journey-results', 'intelligence', true);
+    }
   };
 
   const handleNavItemClick = (item) => {
-    setActiveNavItem(item);
-    if (item === 'home' || item === 'profile') {
-      setActivePage('home');
-    }
-  };
-
-  /* Travel mode selection */
-  const handleModeSelect = (modeId) => {
-    setSelectedMode(modeId);
-  };
-
-  /* Voice search */
-  const handleVoiceToggle = () => {
-    setIsVoiceActive(prev => !prev);
-    if (!isVoiceActive) {
-      setTimeout(() => setIsVoiceActive(false), 4000);
-    }
-  };
-
-  /* Explore route */
-  const handleExploreRoute = () => {
-    if (searchQuery.trim()) {
-      setRouteExplored(true);
-      console.log(`[novaForge] Exploring route to: ${searchQuery} | Mode: ${selectedMode}`);
-      // → Connect to real route-planning API here
+    if (item === 'profile') {
+      setActivePage('profile');
+      setActiveNavItem('profile');
+    } else if (item === 'routes') {
+      navigateHome('destination-picker', 'routes', true);
+    } else if (item === 'intelligence' || item === 'smart') {
+      if (item === 'smart') setSelectedMode('smart');
+      navigateHome('journey-results', 'intelligence', true);
+    } else {
+      navigateHome();
     }
   };
 
   return (
     <div className="app">
-      {activePage === 'kdu' ? (
-        <KduJourneyPage onBack={handleBackToHome} onSmartPick={() => setActivePage('live')} />
-      ) : activePage === 'live' ? (
-        <LiveJourneyPage onBack={() => setActivePage('kdu')} />
-      ) : (
-        <>
-      <Navbar activeNavItem={activeNavItem} onNavItemClick={handleNavItemClick} />
-
-      <main className="app-main">
-        {/* ── Hero ─────────────────────────────── */}
-        <HeroSection
-          mousePosition={mousePosition}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          suggestions={destinationSuggestions}
-          onSelectSuggestion={handleDestinationSelect}
-          isVoiceActive={isVoiceActive}
-          onVoiceToggle={handleVoiceToggle}
-          onExplore={handleExploreRoute}
-        />
-
-        {/* ── Content sections ─────────────────── */}
-        <div className="app-content">
-          <div className="app-grid">
-            {/* Left column on desktop */}
-            <div className="app-grid-left">
-              <QuickDestinations
-                selectedDestination={selectedDestination}
-                onSelect={handleDestinationSelect}
-              />
-              <ExploreRouteButton
+      <Suspense fallback={<main className="page-loading" role="status">Loading your journey…</main>}>
+        {activePage === 'kdu' ? (
+          <KduJourneyPage onBack={() => navigateHome('destination-picker', 'routes')} onSelectRoute={(route) => {
+            setActiveRoute(route);
+            setActivePage('live');
+          }} />
+        ) : activePage === 'live' ? (
+          <LiveJourneyPage route={activeRoute} onBack={() => setActivePage('kdu')} />
+        ) : activePage === 'profile' ? (
+          <ProfileAccessibilityPage onBack={() => navigateHome()} settings={settings} onToggle={(id) => {
+            setSettings((current) => ({ ...current, [id]: !current[id] }));
+          }} onReset={() => setSettings({ ...DEFAULT_SETTINGS })} />
+        ) : (
+          <>
+            <Navbar activeNavItem={activeNavItem} onNavItemClick={handleNavItemClick} onLaunch={() => navigateHome('destination-search', 'home', true)} />
+            <main className="app-main">
+              <HeroSection
+                searchQuery={searchQuery}
+                onSearchChange={handleSearchChange}
+                suggestions={destinationSuggestions}
+                onSelectSuggestion={handleDestinationSelect}
                 onExplore={handleExploreRoute}
-                active={!!searchQuery.trim()}
-                explored={routeExplored}
               />
-            </div>
-
-            {/* Right column on desktop */}
-            <div className="app-grid-right">
-              <JourneyIntelligence
-                destination={searchQuery}
-                mode={selectedMode}
-                explored={routeExplored}
-              />
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <MobileBottomNav activeItem={activeNavItem} onItemClick={handleNavItemClick} />
-        </>
-      )}
+              <div className="app-content">
+                <div className="app-grid">
+                  <div className="app-grid-left" id="destination-picker" tabIndex="-1">
+                    <QuickDestinations selectedDestination={selectedDestination} onSelect={handleDestinationSelect} />
+                    <TravelModes selectedMode={selectedMode} onSelect={(mode) => {
+                      setSelectedMode(mode);
+                      setRouteExplored(false);
+                    }} />
+                    <ExploreRouteButton onExplore={handleExploreRoute} active={!!searchQuery.trim()} explored={routeExplored} />
+                  </div>
+                  <div className="app-grid-right" id="journey-results" tabIndex="-1">
+                    <JourneyIntelligence destination={searchQuery} mode={selectedMode} explored={routeExplored} />
+                  </div>
+                </div>
+              </div>
+            </main>
+            <MobileBottomNav activeItem={activeNavItem === 'intelligence' ? 'smart' : activeNavItem} onItemClick={handleNavItemClick} />
+          </>
+        )}
+      </Suspense>
     </div>
   );
-};
-
-export default App;
+}

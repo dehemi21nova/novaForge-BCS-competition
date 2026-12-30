@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { DEMO_ROUTE_COORDINATES } from '../data/demoJourney.js';
 import L, { LatLngExpression } from 'leaflet';
 import {
   CircleMarker,
@@ -12,25 +13,18 @@ import {
 import 'leaflet/dist/leaflet.css';
 import '../styles/LiveJourneyMap.css';
 
-const routeCoordinates: LatLngExpression[] = [
-  [6.9271, 79.8612],
-  [6.9108, 79.8737],
-  [6.8878, 79.8773],
-  [6.8587, 79.8763],
-  [6.8321, 79.8795],
-  [6.8156, 79.8816],
-];
+const routeCoordinates = DEMO_ROUTE_COORDINATES as [number, number][];
 
 const startPosition = routeCoordinates[0];
 const nextStopPosition = routeCoordinates[3];
 const destinationPosition = routeCoordinates[routeCoordinates.length - 1];
-const totalJourneySeconds = 90;
 
 type Position = [number, number];
 
 type MapControlsProps = {
   vehiclePosition: Position;
   following: boolean;
+  running: boolean;
   onFollowingChange: (following: boolean) => void;
 };
 
@@ -58,7 +52,7 @@ const MapInteractionEvents = ({ onFollowingChange }: Pick<MapControlsProps, 'onF
   return null;
 };
 
-const MapControls = ({ vehiclePosition, following, onFollowingChange }: MapControlsProps) => {
+const MapControls = ({ vehiclePosition, following, running, onFollowingChange }: MapControlsProps) => {
   const map = useMap();
   const vehiclePositionRef = useRef(vehiclePosition);
   const followingRef = useRef(following);
@@ -67,14 +61,15 @@ const MapControls = ({ vehiclePosition, following, onFollowingChange }: MapContr
   followingRef.current = following;
 
   useEffect(() => {
+    if (!running) return;
     const followTimer = window.setInterval(() => {
       if (followingRef.current) {
-        map.panTo(vehiclePositionRef.current, { animate: true, duration: 0.8 });
+        map.panTo(vehiclePositionRef.current, { animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches, duration: 0.8 });
       }
     }, 1200);
 
     return () => window.clearInterval(followTimer);
-  }, [map]);
+  }, [map, running]);
 
   useEffect(() => {
     map.invalidateSize();
@@ -109,25 +104,11 @@ const MapControls = ({ vehiclePosition, following, onFollowingChange }: MapContr
   );
 };
 
-const LiveJourneyMap = () => {
-  const [journeyProgress, setJourneyProgress] = useState(0);
-  const [following, setFollowing] = useState(true);
+type LiveJourneyMapProps = { progress: number; remainingMinutes: number; running: boolean; route: { vehicle: string; arrival: string } };
+
+const LiveJourneyMap = ({ progress: journeyProgress, remainingMinutes, running, route }: LiveJourneyMapProps) => {
+  const [following, setFollowing] = useState(false);
   const [tileError, setTileError] = useState(false);
-  const journeyStartRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    let animationFrame = 0;
-
-    const animateJourney = (timestamp: number) => {
-      if (journeyStartRef.current === null) journeyStartRef.current = timestamp;
-      const elapsedSeconds = (timestamp - journeyStartRef.current) / 1000;
-      setJourneyProgress(Math.min(elapsedSeconds / totalJourneySeconds, 1));
-      animationFrame = window.requestAnimationFrame(animateJourney);
-    };
-
-    animationFrame = window.requestAnimationFrame(animateJourney);
-    return () => window.cancelAnimationFrame(animationFrame);
-  }, []);
 
   const vehiclePosition = useMemo<Position>(() => {
     const routeProgress = journeyProgress * (routeCoordinates.length - 1);
@@ -152,7 +133,6 @@ const LiveJourneyMap = () => {
     vehiclePosition,
     ...routeCoordinates.slice(segmentIndex + 1).map(asPosition),
   ];
-  const remainingMinutes = Math.max(1, Math.ceil((1 - journeyProgress) * 18));
 
   const markerIcons = useMemo(() => ({
     start: createMarkerIcon('marker-start', 'C'),
@@ -162,16 +142,16 @@ const LiveJourneyMap = () => {
   }), []);
 
   return (
-    <section className="live-map" aria-label="Live route map from Colombo to KDU Ratmalana">
+    <section className="live-map" aria-label="Simulated route map from Colombo to KDU Ratmalana">
       <MapContainer
-        center={asPosition(routeCoordinates[2])}
-        zoom={12}
-        scrollWheelZoom
+        bounds={routeCoordinates}
+        boundsOptions={{ padding: [32, 32] }}
+        scrollWheelZoom={false}
         zoomControl
         className="live-leaflet-map"
       >
         <TileLayer
-          attribution="&copy; OpenStreetMap contributors"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           eventHandlers={{ tileerror: () => setTileError(true) }}
         />
@@ -183,23 +163,23 @@ const LiveJourneyMap = () => {
         <Marker position={asPosition(nextStopPosition)} icon={markerIcons.nextStop} />
         <Marker position={asPosition(destinationPosition)} icon={markerIcons.destination} />
         <MapInteractionEvents onFollowingChange={setFollowing} />
-        <MapControls vehiclePosition={vehiclePosition} following={following} onFollowingChange={setFollowing} />
+        <MapControls vehiclePosition={vehiclePosition} following={following} running={running} onFollowingChange={setFollowing} />
       </MapContainer>
 
-      <div className="live-map-status" aria-live="polite">
-        <div className="live-status-heading"><span className="live-status-dot" /> LIVE JOURNEY</div>
+      <div className="live-map-status">
+        <div className="live-status-heading"><span className="live-status-dot" /> DEMO JOURNEY</div>
         <strong>{remainingMinutes} <small>MIN</small></strong>
         <span className="live-status-muted">remaining</span>
         <dl>
-          <div><dt>Current</dt><dd>HyperRail H7</dd></div>
-          <div><dt>Next</dt><dd>Ratmalana Hub</dd></div>
-          <div><dt>ETA</dt><dd>09:18</dd></div>
-          <div><dt>Status</dt><dd className="status-on-time">On Time</dd></div>
+          <div><dt>Current</dt><dd>{route.vehicle}</dd></div>
+          <div><dt>Next</dt><dd>{journeyProgress === 1 ? "Arrived" : "KDU Ratmalana"}</dd></div>
+          <div><dt>ETA</dt><dd>{route.arrival}</dd></div>
+          <div><dt>Status</dt><dd className="status-on-time">{journeyProgress === 1 ? "Arrived" : running ? "Simulating" : "Paused"}</dd></div>
         </dl>
       </div>
 
       {tileError && (
-        <div className="live-map-fallback" role="status">Map temporarily unavailable</div>
+        <div className="live-map-fallback" role="status">Map tiles unavailable. Demo route still shown.</div>
       )}
     </section>
   );

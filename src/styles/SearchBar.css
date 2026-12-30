@@ -15,7 +15,7 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   transition: transform var(--transition-med), border var(--transition-med), box-shadow var(--transition-med), background var(--transition-med);
-  animation: slideInUp 0.8s ease-out 0.8s both;
+  animation: none;
 }
 
 .search-bar-wrapper.focused {
@@ -48,7 +48,7 @@
 }
 
 .search-input::placeholder {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.66);
 }
 
 .search-clear {
@@ -170,3 +170,10 @@
   .search-input { font-size: 1.05rem; }
   .search-voice-btn { width: 44px; height: 44px; }
 }
+
+.search-input { scroll-margin-top: 100px; min-height: 44px; }
+.search-input:focus-visible { outline-offset: 0; border-radius: 4px; }
+.search-clear { width: 32px; height: 32px; }
+.search-suggestions { max-height: 230px; overflow-y: auto; background: #09172c; }
+.search-suggestion[aria-selected="true"] { background: #154164; color: #fff; }
+.voice-preview-message { position: absolute; bottom: calc(100% + 10px); right: 0; left: 0; padding: 12px; border: 1px solid #70dfff55; background: #081a32; border-radius: 12px; color: #e4f6ff; font-size: .8rem; }
