@@ -34,7 +34,7 @@ const DESTINATIONS = [
     ),
     distance: '8.1 km',
     featured: true,
-    image: '/images/kdu.jpeg',
+    image: `${import.meta.env.BASE_URL}images/kdu.jpeg`,
   },
   {
     id: 'cityhub',
@@ -76,7 +76,7 @@ const QuickDestinations = ({ selectedDestination, onSelect }) => (
       <h2 id="quick-dest-heading" className="section-title">
         Quick Destinations
       </h2>
-      <span className="quick-dest-chip">Live routes</span>
+      <span className="quick-dest-chip">Demo routes</span>
     </div>
 
     <div className="dest-grid">
@@ -96,7 +96,7 @@ const QuickDestinations = ({ selectedDestination, onSelect }) => (
           >
             <span className="dest-card-topline" aria-hidden="true">
               <span>{dest.distance}</span>
-              <span className="dest-card-status">Live</span>
+              <span className="dest-card-status">Demo</span>
             </span>
 
             <span className="dest-card-bg" aria-hidden="true" />

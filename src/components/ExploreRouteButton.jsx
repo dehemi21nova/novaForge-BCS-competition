@@ -1,29 +1,15 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import '../styles/ExploreRouteButton.css';
 
 const ExploreRouteButton = ({ onExplore, active, explored }) => {
-  const btnRef = useRef(null);
 
-  const handleClick = (e) => {
-    /* Ripple effect */
-    const btn = btnRef.current;
-    const rect = btn.getBoundingClientRect();
-    const ripple = document.createElement('span');
-    ripple.classList.add('btn-ripple');
-    ripple.style.left = `${e.clientX - rect.left}px`;
-    ripple.style.top  = `${e.clientY - rect.top}px`;
-    btn.appendChild(ripple);
-    ripple.addEventListener('animationend', () => ripple.remove());
-
-    onExplore();
-  };
 
   return (
     <div className="explore-btn-wrapper">
       <button
-        ref={btnRef}
+        type="button"
         className={`explore-btn ${active ? 'active' : 'inactive'} ${explored ? 'explored' : ''}`}
-        onClick={handleClick}
+        onClick={onExplore}
         disabled={!active}
         aria-label={explored ? 'Route explored — click to re-explore' : 'Explore route'}
       >
@@ -39,7 +25,7 @@ const ExploreRouteButton = ({ onExplore, active, explored }) => {
             {explored ? '✓ Route Ready' : 'Explore Route'}
           </span>
           <span className="btn-arrow" aria-hidden="true">
-            {explored ? '→' : '→'}
+            →
           </span>
         </span>
       </button>
@@ -48,7 +34,7 @@ const ExploreRouteButton = ({ onExplore, active, explored }) => {
       <p className="explore-hint">
         {active
           ? explored
-            ? 'Route visualized · Connect to API to launch'
+            ? 'Demo route preview ready'
             : 'Press Enter or tap to explore your route'
           : 'Enter a destination to explore'}
       </p>

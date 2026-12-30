@@ -276,3 +276,9 @@
   .journey-intel { padding: var(--space-xl); }
   .metric-value  { font-size: 1rem; }
 }
+
+.journey-intel { min-width: 0; }
+.intel-dest-value, .intel-route-name, .metric-value, .intel-live-status { overflow-wrap: anywhere; }
+.metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 380px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html.large-text .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -125,3 +125,5 @@
     padding-bottom: calc(64px + var(--space-xl)) !important;
   }
 }
+
+.mobile-bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }

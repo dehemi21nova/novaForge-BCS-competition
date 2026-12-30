@@ -216,7 +216,7 @@
 .mobile-nav-link.active { color: var(--cyan); background: rgba(0, 212, 255, 0.08); }
 
 /* ── Responsive ──────────────────────────────────────────── */
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .navbar-inner { padding: 0 var(--space-xl); }
   .navbar-cta { display: block; }
   .hamburger { display: none; }
@@ -227,3 +227,12 @@
   .navbar-inner { padding: 0 var(--space-2xl); height: 72px; }
   .navbar-brand-name { font-size: 1.25rem; }
 }
+
+.navbar-inner { gap: 12px; }
+.navbar-mobile-menu.open { max-height: min(70vh, 420px); overflow-y: auto; }
+.hamburger { min-width: 44px; min-height: 44px; }
+@media (min-width: 768px) and (max-width: 959px) { .navbar-inner { height: 72px; } }
+@media (max-width: 390px) { .navbar-live { display: none; } }
+html.large-text .navbar-live { display: none; }
+
+@media (min-width: 960px) { .navbar-mobile-menu { display: none; } }

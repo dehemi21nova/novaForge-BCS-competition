@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import '../styles/JourneyIntelligence.css';
 
 const MODE_DATA = {
@@ -53,16 +53,11 @@ const RouteVisualization = ({ color }) => (
 
 const JourneyIntelligence = ({ destination, mode, explored }) => {
   const data = MODE_DATA[mode] || MODE_DATA.fastest;
-  const [visible, setVisible] = useState(false);
 
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 700);
-    return () => clearTimeout(t);
-  }, []);
 
   return (
     <section
-      className={`journey-intel glass ${visible ? 'visible' : ''}`}
+      className="journey-intel glass visible"
       aria-labelledby="journey-intel-heading"
     >
       {/* Header */}
@@ -74,7 +69,7 @@ const JourneyIntelligence = ({ destination, mode, explored }) => {
           </h2>
         </div>
         <span className="intel-badge" style={{ color: data.color, borderColor: `${data.color}40` }}>
-          {mode.charAt(0).toUpperCase() + mode.slice(1)}
+          {mode === 'smart' ? 'Smart Pick' : mode.charAt(0).toUpperCase() + mode.slice(1)}
         </span>
       </div>
 
@@ -94,7 +89,7 @@ const JourneyIntelligence = ({ destination, mode, explored }) => {
       <div className="metrics-grid">
         <MetricCard
           icon="⏱"
-          label="Travel Time"
+          label="Sample travel time"
           value={data.time}
           unit=""
           color={data.color}
@@ -102,7 +97,7 @@ const JourneyIntelligence = ({ destination, mode, explored }) => {
         />
         <MetricCard
           icon="🌿"
-          label="CO₂ Saved"
+          label="CO₂ (sample)"
           value={data.co2}
           unit=""
           color="#00ff88"
@@ -110,7 +105,7 @@ const JourneyIntelligence = ({ destination, mode, explored }) => {
         />
         <MetricCard
           icon="📡"
-          label="Confidence"
+          label="Sample confidence"
           value={data.confidence}
           unit="%"
           color={data.color}
@@ -141,7 +136,7 @@ const JourneyIntelligence = ({ destination, mode, explored }) => {
       {/* Live mobility status */}
       <div className="intel-live-status">
         <span className="status-dot" aria-hidden="true" />
-        <span>Live mobility feed connected · Updated just now</span>
+        <span>{explored ? 'Demo route preview · Sample estimates only' : 'Sample estimates · Select a destination and explore'}</span>
       </div>
     </section>
   );
