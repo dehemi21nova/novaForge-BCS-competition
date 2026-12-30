@@ -1,10 +1,24 @@
-# 🚀 novaForge — Smart Mobility Platform
+<div align="center">
 
-> **Where next?** One destination. Every journey connected.
+# novaForge
 
-A competition-oriented smart mobility frontend exploring destination discovery, journey visualization and an immersive travel interface. novaForge combines an animated city scene, responsive design and a Leaflet map demonstration.
+### Smart Mobility Platform
 
-**Status:** Interactive frontend prototype · Route data simulated · No new deployment
+**Where next?** — One destination. Every journey connected.
+
+A futuristic, user-centric frontend prototype developed for the BCS UI/UX Competition.
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-00D4FF?style=for-the-badge&logo=render&logoColor=white)](https://novaforge-40t5.onrender.com/)
+
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white)
+
+**Interactive frontend prototype · Simulated route data**
+
+[Explore novaForge](https://novaforge-40t5.onrender.com/)
+
+</div>
 
 ---
 
@@ -12,6 +26,7 @@ A competition-oriented smart mobility frontend exploring destination discovery, 
 
 - [Overview](#overview)
 - [Features](#features)
+- [Design gallery](#design-gallery)
 - [How the journey experience works](#how-the-journey-experience-works)
 - [System architecture](#system-architecture)
 - [Technology stack](#technology-stack)
@@ -24,7 +39,7 @@ A competition-oriented smart mobility frontend exploring destination discovery, 
 
 ## Overview
 
-novaForge is designed as a visual smart mobility concept for a university or technology competition. It brings destination search, journey exploration and a simulated route display into a single React application.
+novaForge explores a visual smart mobility concept for the BCS UI/UX Competition. It brings destination search, journey exploration and a simulated route display into a single React application.
 
 It is a **frontend demonstration**, not a verified real-time navigation or transport booking service.
 
@@ -33,13 +48,28 @@ It is a **frontend demonstration**, not a verified real-time navigation or trans
 | Feature | Implementation |
 | --- | --- |
 | Destination discovery | Search input, suggestions and destination cards |
-| Animated city | Layered illustration, animated vehicles and desktop parallax |
-| Journey intelligence | Frontend journey metrics and exploration state |
+| Cinematic city hero | Video background, neon styling and desktop parallax |
+| Journey intelligence concept | Sample metrics component and exploration state; not displayed in the current home layout |
 | KDU journey flow | A dedicated destination page with a transition to the live journey demonstration |
 | Map visualization | React Leaflet, route geometry and OpenStreetMap tiles |
 | Simulated vehicle tracking | Time-based animation along predefined route coordinates |
 | Responsive interface | Desktop layout, mobile navigation and CSS design tokens |
 | Voice control visual | A simulated listening state; no speech recognition service is connected |
+
+
+## Design gallery
+
+Original artwork used in the deployed novaForge journey cards.
+
+<table>
+  <tr>
+    <td align="center"><img src="public/images/a.jpeg" width="100%" alt="Futuristic transport artwork for the Smart Pick option"><br><strong>Smart Pick</strong></td>
+    <td align="center"><img src="public/images/b.jpeg" width="100%" alt="Rail artwork for the Fastest option"><br><strong>Fastest</strong></td>
+    <td align="center"><img src="public/images/c.jpeg" width="100%" alt="Shuttle artwork for the Greenest option"><br><strong>Greenest</strong></td>
+  </tr>
+</table>
+
+Explore the interactive interface in the [live demo](https://novaforge-40t5.onrender.com/).
 
 ## How the journey experience works
 
@@ -96,7 +126,9 @@ See [package.json](package.json) for exact dependencies.
 
 ```text
 novaForge-BCS-competition/
-├── public/images/
+├── public/
+│   ├── images/
+│   └── videos/
 ├── src/
 │   ├── App.jsx
 │   ├── App.css
@@ -123,7 +155,7 @@ novaForge-BCS-competition/
 
 ## Installation
 
-Requirements: Node.js 24 (recommended; matches the proposed CI workflow), npm and Git.
+Requirements: Node.js 24 (recommended), npm and Git.
 
 ```bash
 git clone https://github.com/dehemi21nova/novaForge-BCS-competition.git
@@ -161,7 +193,7 @@ npm run build
 npm run preview
 ```
 
-The resulting production bundle is generated in `dist/` when the build succeeds. The existing project has no separate lint or automated test script defined in its package manifest. Review the [proposed CI workflow](https://github.com/dehemi21nova/novaForge-BCS-competition/pull/1), which has not been merged into the default branch at the time of this review, and test the flows below locally.
+The resulting production bundle is generated in `dist/` when the build succeeds. The existing project has no separate lint or automated test script defined in its package manifest. See [CI workflows](.github/workflows) for automated build validation, and test the flows below locally.
 
 ### Manual review checklist
 
@@ -171,7 +203,7 @@ The resulting production bundle is generated in `dist/` when the build succeeds.
 - Mobile and desktop layouts.
 - Reduced-motion behavior and keyboard interaction.
 
-Add actual application screenshots to this README after capturing the verified local experience. Existing destination photography is not represented as a screenshot of the application.
+The design gallery shows original route-card artwork. Visit the live demo for the interactive screens.
 
 ## Troubleshooting
 
@@ -184,6 +216,4 @@ Add actual application screenshots to this README after capturing the verified l
 
 ## Project credit
 
-novaForge Smart Mobility Platform · Competition Edition 2026.
-
-The existing competition attribution is retained; no new software license or team attribution is asserted by this documentation update.
+novaForge · BCS UI/UX Competition · Competition Edition 2026.
