@@ -123,7 +123,7 @@ novaForge-BCS-competition/
 
 ## Installation
 
-Requirements: Node.js 24 (recommended for the repository CI), npm and Git.
+Requirements: Node.js 24 (recommended; matches the proposed CI workflow), npm and Git.
 
 ```bash
 git clone https://github.com/dehemi21nova/novaForge-BCS-competition.git
@@ -161,7 +161,7 @@ npm run build
 npm run preview
 ```
 
-The resulting production bundle is generated in `dist/` when the build succeeds. The existing project has no separate lint or automated test script defined in its package manifest. Check the repository's CI build and test the flows below locally.
+The resulting production bundle is generated in `dist/` when the build succeeds. The existing project has no separate lint or automated test script defined in its package manifest. Review the [proposed CI workflow](https://github.com/dehemi21nova/novaForge-BCS-competition/pull/1), which has not been merged into the default branch at the time of this review, and test the flows below locally.
 
 ### Manual review checklist
 
